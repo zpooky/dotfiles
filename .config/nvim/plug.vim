@@ -108,7 +108,7 @@
 " vim-plug {{{
 let programming_ncpp=         {'for':[          'haskell','scala','java','python','vim','bash','sh','xml','markdown','conf','text','zsh','gdb','asm','nasm','make','m4','json','rust','ruby','yaml','sql','go','awk','html','cmake','javascript','ocaml']}
 let programming_ncpp_nhaskell={'for':[                    'scala','java','python','vim','bash','sh','xml','markdown','conf','text','zsh','gdb','asm','nasm','make','m4','json','rust','ruby','yaml','sql','go','awk','html','cmake','javascript','ocaml']}
-let programming=              {'for':['c','cpp','haskell','scala','java','python','vim','bash','sh','xml','markdown','conf','text','zsh','gdb','asm','nasm','make','m4','json','rust','ruby','yaml','sql','go','awk','html','cmake','javascript','ocaml']}
+let programming=              {'for':['c','cpp','haskell','scala','java','python','vim','bash','sh','xml','markdown','conf','text','zsh','gdb','asm','nasm','make','m4','json','rust','ruby','yaml','sql','go','awk','html','cmake','javascript','ocaml','glsl']}
 let programming_nhaskell=     {'for':['c','cpp',          'scala','java','python','vim','bash','sh','xml','markdown','conf','text','zsh','gdb','asm','nasm','make','m4','json','rust','ruby','yaml','sql','go','awk','html','cmake','javascript','ocaml']}
 let programming_cpp=          {'for':['c','cpp']}
 let programming_haskell=      {'for':'haskell'}
@@ -204,6 +204,7 @@ if !has('win32unix') && !has('win64unix')
         \   'rust': ['rustfmt'],
         \   'cmake': ['cmake_lint'],
         \   'bitbake': ['oelint_adv'],
+        \   'glsl': ['glslang'],
         \}
 
   let g:ale_languagetool_executable = $HOME."/bin/sp_language_tool_commandline.sh"

@@ -41,7 +41,7 @@ else
   exit 2
 fi
 
-rg --files -t cpp -t meson -t make -t cmake -t rust -t scala -t java --null | xargs -n 1 -0 -I {} -- echo "$(pwd)/{}" > $TEMP_file
+rg --files -t c -t cpp -t meson -t make -t cmake -t rust -t scala -t java --null | xargs -n 1 -0 -I {} -- echo "$(pwd)/{}" > $TEMP_file
 if [ ! $? -eq 0 ]; then
   echo "failed to ack for cpp files"
   cd "${cur_pwd}"
