@@ -236,11 +236,26 @@ vim.lsp.enable('rust_analyzer')
 vim.lsp.enable('bashls')
 
 -- print current file when I switch tab
-vim.api.nvim_create_autocmd('TabEnter', {
-  callback = function()
-    local file = vim.fn.expand('%')
-    vim.notify(file, vim.log.levels.INFO)
-  end,
+local startup_done = false
+
+vim.api.nvim_create_autocmd("VimEnter", {
+ once = true,
+ callback = function()
+   startup_done = true
+ end,
+})
+
+vim.api.nvim_create_autocmd("TabEnter", {
+ callback = function()
+   if not startup_done then
+     return
+   end
+
+   local file = vim.fn.expand("%")
+   if file ~= "" then
+     vim.api.nvim_echo({ { file } }, false, {})
+   end
+ end,
 })
 
 -- tmux: change title {
